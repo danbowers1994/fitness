@@ -134,13 +134,13 @@ function put(d,k,v){if(!live()){log[d]={...(log[d]||{}),[k]:v};render();return}
 async function flush(){if(!live()||flushing||!Object.keys(pending).length)return;flushing=true;let ok=false;
   try{for(let i=0;i<4&&!ok;i++){const sent=JSON.parse(JSON.stringify(pending)),r=await api("contents/data/log.json");let sha,cur={};
       if(r.ok){const j=await r.json();sha=j.sha;cur=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,"")),c=>c.charCodeAt(0)))||"{}")}else if(r.status!==404)throw Error(why(r.status));
-      for(const d in sent)cur[d]={...(cur[d]||{}),...sent[d]};
-      const w=await api("contents/data/log.json",{method:"PUT",body:JSON.stringify({message:"Update habits",content:btoa(JSON.stringify(cur,null,1)),...(sha?{sha}:{})})});
-      if(w.ok){ok=true;log=cur;for(const d in sent){for(const k in sent[d])if(pending[d]&&pending[d][k]===sent[d][k])delete pending[d][k];if(pending[d]&&!Object.keys(pending[d]).length)delete pending[d]}store.set("pending",pending)}
+      const was=JSON.stringify(cur);for(const d in sent)cur[d]={...(cur[d]||{}),...sent[d]};
+      const w=JSON.stringify(cur)===was?{ok:true}:await api("contents/data/log.json",{method:"PUT",body:JSON.stringify({message:"Update habits",content:btoa(JSON.stringify(cur,null,1)),...(sha?{sha}:{})})});
+      if(w.ok){ok=true;log=cur;for(const d in sent){for(const k in sent[d])if(pending[d]&&JSON.stringify(pending[d][k])===JSON.stringify(sent[d][k]))delete pending[d][k];if(pending[d]&&!Object.keys(pending[d]).length)delete pending[d]}store.set("pending",pending)}
       else if(w.status!==409&&w.status!==422)throw Error(why(w.status));else await new Promise(r=>setTimeout(r,500*(i+1)))}
     $("saved").textContent=ok?"Saved":"Not saved yet"}
   catch(e){$("saved").textContent="Saved on this device, will retry"}
-  flushing=false;if(ok&&Object.keys(pending).length)flush()}
+  flushing=false;if(ok&&Object.keys(pending).length){clearTimeout(timer);timer=setTimeout(flush,5000)}}
 async function syncNow(){if(!live()){openSet();return}const b=$("syncBtn"),was=updated;b.disabled=true;b.textContent="Syncing…";
   try{const r=await api("dispatches",{method:"POST",body:JSON.stringify({event_type:"sync"})});if(!r.ok)throw Error(why(r.status));
     let done=false;for(let i=0;i<24&&!done;i++){await new Promise(r=>setTimeout(r,i?10000:20000));const d=await read("days.json",null);done=!!(d&&d.updated&&d.updated!==was)}
