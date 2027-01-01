@@ -37,14 +37,20 @@ button:disabled{opacity:.5}button.p{background:#1b64be;border-color:#1b64be;colo
 .tip b{display:block}.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .seg{display:flex;background:var(--well);border-radius:12px;padding:3px}.seg button{min-height:38px;border:0;background:none;color:var(--mute);border-radius:9px;padding:0 14px}.seg button[aria-pressed=true]{background:#2a333d;color:var(--ink)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th{font-weight:500;color:var(--mute);text-align:right;padding:6px 0}td{text-align:right;padding:8px 0;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
-.up{color:var(--good)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border:0}
-.yn{display:flex;gap:6px}.yn button{min-width:56px;background:var(--well)}.yn button[aria-pressed=true]{background:#1b64be;border-color:#1b64be;color:#fff}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}.days button{padding:0;font-size:13px;background:var(--well)}.days button[aria-pressed=true]{border-color:var(--ink)}
+.up{color:var(--good)}
+.hab th{padding:8px 0}.hab th[scope=row]{color:var(--ink);font-size:14px;padding-right:6px;border-top:1px solid var(--line);line-height:1.3}.hab td,.hab thead th:not(:first-child){width:29px;text-align:center;padding:5px 0}
+.hab button{width:28px;font-size:14px;min-height:44px;padding:0;background:none;border-color:transparent;color:var(--mute)}.hab button[aria-pressed=true]{background:#2a333d;color:var(--ink)}
+.mk{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:7px;color:var(--mute)}.mk.yes{background:#1b64be;color:#fff}.mk.no{background:#2a333d;color:var(--ink)}
 .banner{background:#2b2410;border:1px solid #66511a;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(460px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 label{display:block;font-size:14px;color:var(--mute);margin-top:12px}input{width:100%;min-height:44px;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;margin-top:4px}
 dialog .acts{margin-top:18px;justify-content:flex-end;flex-wrap:wrap}.edit{display:flex;gap:8px;align-items:end;margin-top:12px}.edit label{margin:0;flex:1}
 .stack>*+*{margin-top:12px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(min-width:780px){.four{grid-template-columns:repeat(4,1fr)}}
+.run{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.run>:last-child{text-align:right}
+select{font:inherit;font-size:16px;color:var(--mute);background:var(--well);border:1px solid var(--line);border-radius:9px;min-height:36px;padding:0 6px}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mute);font-weight:600}summary::before{content:"›";margin-right:8px;display:inline-block}details[open] summary::before{transform:rotate(90deg)}
+.flag{background:#2b2410;border:1px solid #66511a;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -54,12 +60,14 @@ dialog .acts{margin-top:18px;justify-content:flex-end;flex-wrap:wrap}.edit{displ
 <div class="banner" id="demo" hidden><span>This is made-up sample data. Connect to see your own.</span><button id="conBtn">Connect</button></div>
 <div class="banner" id="issue" hidden><span id="issueText"></span></div>
 <div class="grid" id="grid">
-  <section class="card"><div class="head"><h2>Readiness and sleep</h2></div><div class="two"><div id="ready"></div><div id="sleep"></div></div><div id="restChart"></div></section>
-  <section class="card"><div class="head"><h2>Steps today</h2></div><div id="steps"></div></section>
+  <section class="card wide" id="planCard"><div class="head"><h2 id="planTitle">This week</h2><span class="s" id="planDays"></span></div><div id="plan"></div></section>
   <section class="card wide"><div class="head"><h2>Distance</h2><div class="seg" role="group" aria-label="Period"><button data-p="week">Week</button><button data-p="month">Month</button></div></div><div id="dist"></div></section>
-  <section class="card"><div class="head"><h2>Calories in and out</h2></div><div id="energy"></div></section>
-  <div class="stack"><section class="card"><div class="head"><h2>Protein</h2></div><div id="protein"></div></section>
-  <section class="card"><div class="head"><h2>Daily habits</h2><span class="s" id="saved" role="status"></span></div><div id="habits"></div></section></div>
+  <section class="card wide" id="raceCard"><div class="head"><h2>Long runs and race pace</h2></div><div id="race"></div></section>
+  <section class="card"><div class="head"><h2>Fuelling</h2></div><div id="energy"></div></section>
+  <div class="stack"><section class="card"><div class="head"><h2>Weight</h2></div><div id="weight"></div></section>
+  <section class="card"><div class="head"><h2>Recovery</h2></div><div id="recovery"></div></section></div>
+  <section class="card wide"><div class="head"><h2>Today</h2></div><div id="today"></div><details id="more"><summary>Last 7 days</summary><div id="charts"></div></details></section>
+  <section class="card wide"><div class="head"><h2>Lifestyle habits</h2><span class="s" id="saved" role="status"></span></div><div id="habits"></div></section>
 </div>
 </main>
 <dialog id="dlg"><form id="form"><h2>Settings</h2>
@@ -68,7 +76,7 @@ dialog .acts{margin-top:18px;justify-content:flex-end;flex-wrap:wrap}.edit{displ
 <label>Access token<input id="fTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
 <p class="s" style="margin-top:6px">Kept on this device only, and sent only to GitHub.</p>
 <div class="two"><label>Steps a day<input id="g_steps" type="number" inputmode="numeric"></label><label>Protein a day (g)<input id="g_protein" type="number" inputmode="numeric"></label>
-<label>Calories a day<input id="g_kcal" type="number" inputmode="numeric"></label><label>Km a week<input id="g_week" type="number" inputmode="decimal"></label></div>
+<label>Minimum calories a day<input id="g_kcal" type="number" inputmode="numeric"></label><label>Km a week<input id="g_week" type="number" inputmode="decimal"></label></div>
 <p class="warn s" id="formErr" role="alert" style="margin-top:10px"></p>
 <div class="acts"><button type="button" id="forget">Disconnect</button><button type="button" id="cancel">Cancel</button><button class="p">Save</button></div></form></dialog>
 <script>
@@ -86,25 +94,25 @@ const hm=m=>Math.floor(m/60)+"h "+String(Math.round(m%60)).padStart(2,"0")+"m";
 const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:null;
 /* ---------- state ---------- */
 const GOALS={steps:12500,protein:150,kcal:2400,week:60};
-const LONG=15,PART=1000;            // long run from 15 km; under 1,000 kcal looks part-logged
-let cfg=store.get("cfg",null),goals={...GOALS,...store.get("goals",{})},D={},updated=null,problems=[],log={},food={},pending=store.get("pending",{}),period=store.get("period","week"),habDay=today(),shownDay=today();
+const PART=1000;            // under 1,000 kcal looks part-logged
+let cfg=store.get("cfg",null),goals={...GOALS,...store.get("goals",{})},D={},updated=null,PLAN=null,problems=[],log={},food={},pending=store.get("pending",{}),period=store.get("period","week"),habDay=today(),shownDay=today();
 const live=()=>!!(cfg&&cfg.token);
-const day=d=>{const g=D[d]||{},f=food[d]||{},l=row(d);return{...g,in:g.in||f.kcal||null,protein:l.protein??f.protein??null,walk:g.km==null?null:Math.max(0,g.km-(g.run_km||0)),run:g.run_km??null}};
+const day=d=>{const g=D[d]||{},f=food[d]||{},l=row(d);return{...g,in:g.in||f.kcal||null,protein:l.protein??f.protein??null,water:g.water||l.water||(g.water??null),walk:g.km==null?null:Math.max(0,g.km-(g.run_km||0)),run:g.run_km??null}};
 const row=d=>({...(log[d]||{}),...(pending[d]||{})});
 /* ---------- GitHub ---------- */
 const api=(path,o={})=>fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${path}`,{cache:"no-store",...o,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(o.headers||{})}});
 function why(s){return s===401?"GitHub didn't accept the access token. It may have expired: make a new one and paste it in Settings.":s===403?"GitHub refused access. Check the token has Contents: Read and write.":s===404?"Couldn't find your data. Check the username, repository name and that the token covers that repository.":"GitHub returned an error ("+s+"). Try again shortly."}
-async function read(name,missing){const r=await api("contents/data/"+name,{headers:{Accept:"application/vnd.github.raw+json"}});if(r.status===404&&missing!==undefined)return missing;if(!r.ok)throw Error(why(r.status));return r.json()}
+async function read(name,missing){const r=await api("contents/"+(name==="plan.json"?"":"data/")+name,{headers:{Accept:"application/vnd.github.raw+json"}});if(r.status===404&&missing!==undefined)return missing;if(!r.ok)throw Error(why(r.status));return r.json()}
 async function load(){
   if(!live()){demo();render();return}
   const c=store.get("cache",null);if(c&&!updated){take(c);render()}
-  try{const [f,l,d]=await Promise.all([read("food.json",{}),read("log.json",{}),read("days.json",null)]);
+  try{const [f,l,d,p]=await Promise.all([read("food.json",{}),read("log.json",{}),read("days.json",null),read("plan.json",null)]);
     if(!d){const r=await api("");if(!r.ok)throw Error(why(r.status))}
-    const v={days:d||{days:{}},food:f,log:l};take(v);store.set("cache",v);
+    const v={days:d||{days:{}},food:f,log:l,plan:p};take(v);store.set("cache",v);
     issue(!d?"Connected. Your first sync hasn't finished yet: press Sync, or check the Actions tab on GitHub.":stale());
   }catch(e){issue(e instanceof TypeError?"You're offline, so this is the last saved copy.":e.message)}
   render();flush()}
-function take(v){D=v.days.days||{};updated=v.days.updated||null;problems=v.days.problems||[];food=v.food||{};log=v.log||{}}
+function take(v){D=v.days.days||{};updated=v.days.updated||null;problems=v.days.problems||[];food=v.food||{};log=v.log||{};PLAN=v.plan||null}
 function stale(){const h=updated?(Date.now()-Date.parse(updated))/36e5:99;return h>20?"Garmin hasn't synced for "+(updated?Math.round(h)+" hours":"a while")+". Press Sync; if it stays like this, check the Actions tab on GitHub.":""}
 function issue(t){$("issue").hidden=!t;$("issueText").textContent=t||""}
 let flushing=false,timer;
@@ -136,43 +144,76 @@ const meter=p=>el("div",{class:"meter"},el("i",{style:`width:${Math.max(0,Math.m
 const capped=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
 function step(max){const p=10**Math.floor(Math.log10(max||1));return[1,2,2.5,5,10].map(m=>m*p).find(s=>max/s<=3)||max}
 /* columns (stackable) or lines over a list of days */
-function chart(host,{days,series,fmt,ref,lines,h=150,label,max:fixed}){
+function chart(host,{days,series,fmt,ref,lines,h=150,label,max:fixed,min=0,step:stp,marks,x:xl,tip:tl}){
   const W=Math.max(260,host.clientWidth||320),L=34,R=6,T=14,B=20,iw=W-L-R,ih=h-T-B,band=iw/days.length;
   const tot=d=>lines?Math.max(0,...series.map(s=>s.v(d)||0)):sum(series.map(s=>s.v(d)||0));
-  const peak=fixed||Math.max(...days.map(tot),ref?ref.v:0,1),st=fixed?fixed/2:step(peak),mx=fixed||Math.ceil(peak/st)*st,y=v=>T+ih-v/mx*ih;
+  const peak=fixed||Math.max(...days.map(tot),ref?ref.v:0,marks?Math.max(...days.map(d=>marks.v(d)||0)):0,1),st=stp||(fixed?fixed/2:step(peak)),mx=fixed||Math.ceil(peak/st)*st,y=v=>T+ih-(v-min)/(mx-min)*ih;
   const svg=el("svg",{viewBox:`0 0 ${W} ${h}`,height:h,role:"group","aria-label":label}),tip=el("div",{class:"tip",hidden:true});
-  for(let v=0;v<=mx+1e-9;v+=st)svg.append(el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v?"var(--line)":"var(--axis)"}),el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},v>=10000?v/1000+"k":v.toLocaleString("en-GB")));
+  for(let v=min;v<=mx+1e-9;v+=st)svg.append(el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v>min?"var(--line)":"var(--axis)"}),el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},v>=10000?v/1000+"k":v.toLocaleString("en-GB")));
   const every=days.length>14?7:days.length>8?2:1,bw=Math.min(24,Math.max(3,band-(days.length>14?2:8)));
   days.forEach((d,i)=>{const cx=L+band*(i+.5);
-    if((days.length-1-i)%every===0)svg.append(el("text",{x:cx,y:h-4,"text-anchor":"middle",style:d===today()?"fill:var(--ink);font-weight:700":null},days.length>8?at(d).getUTCDate():nice(d,{weekday:"short"})));
+    if(xl?xl(d,i):(days.length-1-i)%every===0)svg.append(el("text",{x:cx,y:h-4,"text-anchor":"middle",style:d===today()?"fill:var(--ink);font-weight:700":null},xl?xl(d,i):days.length>8?at(d).getUTCDate():nice(d,{weekday:"short"})));
+    if(marks&&marks.v(d)){const m=y(marks.v(d));svg.append(el("line",{x1:cx-Math.min(13,band/2-1),x2:cx+Math.min(13,band/2-1),y1:m,y2:m,stroke:"var(--ink)","stroke-width":2.5,"stroke-linecap":"round"}))}
     if(!lines){let base=y(0);const vs=series.filter(s=>s.v(d)>0);vs.forEach((s,k)=>{const q=s.v(d)/mx*ih,last=k===vs.length-1,hh=Math.max(1,q-(last?0:2));svg.append(el("path",{d:capped(cx-bw/2,base-q+(last?0:2),bw,hh,last?4:0),fill:s.c}));base-=q})}});
   if(ref)svg.append(el("line",{x1:L,x2:W-R,y1:y(ref.v),y2:y(ref.v),stroke:"var(--mute)","stroke-width":1.5,"stroke-dasharray":"6 4"}),el("text",{x:W-R,y:5,"text-anchor":"end"},"Dashed line: "+ref.t));
-  if(lines)for(const s of series){let p="",pen=false;days.forEach((d,i)=>{const v=s.v(d);if(v==null){pen=false;return}p+=(pen?"L":"M")+(L+band*(i+.5))+","+y(v);pen=true});svg.append(el("path",{d:p||"M0,0",fill:"none",stroke:s.c,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
-    const i=days.findLastIndex(d=>s.v(d)!=null);if(i>=0)svg.append(el("circle",{cx:L+band*(i+.5),cy:y(s.v(days[i])),r:4.5,fill:s.c,stroke:"var(--card)","stroke-width":2}))}
-  days.forEach((d,i)=>{const has=series.some(s=>s.v(d)!=null),txt=has?series.filter(s=>s.v(d)!=null).map(s=>(series.length>1?s.n+" ":"")+fmt(s.v(d))).join(", "):"No data";
-    const show=()=>{tip.replaceChildren(el("b",{},txt),el("span",{class:"s"},nice(d)));tip.hidden=false;const half=tip.offsetWidth/2,x=(L+band*(i+.5))*(host.clientWidth/W);tip.style.left=Math.max(half,Math.min(host.clientWidth-half,x))+"px"},hide=()=>tip.hidden=true;
-    svg.append(el("rect",{class:"hit",x:L+band*i,y:T,width:band,height:ih+B,tabindex:0,role:"img","aria-label":nice(d)+": "+txt,on:{pointerenter:show,pointerdown:show,focus:show,pointerleave:hide,blur:hide}}))});
+  if(lines)for(const s of series){let p="",pen=false;days.forEach((d,i)=>{const v=s.v(d);if(v==null){pen=false;return}p+=(pen?"L":"M")+(L+band*(i+.5))+","+y(v);pen=true});svg.append(el("path",{d:p||"M0,0",fill:"none",stroke:s.c,"stroke-width":s.w||2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+    const i=days.findLastIndex(d=>s.v(d)!=null);if(i>=0)svg.append(el("circle",{cx:L+band*(i+.5),cy:y(s.v(days[i])),r:s.dot||4.5,fill:s.c,stroke:"var(--card)","stroke-width":2}))}
+  days.forEach((d,i)=>{const has=series.some(s=>s.v(d)!=null),txt=has?series.filter(s=>s.v(d)!=null).map(s=>(series.length>1?s.n+" ":"")+fmt(s.v(d))).join(", "):"No data";const ttl=tl?tl(d,i):nice(d);
+    const show=()=>{tip.replaceChildren(el("b",{},txt),el("span",{class:"s"},ttl));tip.hidden=false;const half=tip.offsetWidth/2,x=(L+band*(i+.5))*(host.clientWidth/W);tip.style.left=Math.max(half,Math.min(host.clientWidth-half,x))+"px"},hide=()=>tip.hidden=true;
+    svg.append(el("rect",{class:"hit",x:L+band*i,y:T,width:band,height:ih+B,tabindex:0,role:"img","aria-label":ttl+": "+txt,on:{pointerenter:show,pointerdown:show,focus:show,pointerleave:hide,blur:hide}}))});
   host.append(svg,tip)}
 const plot=(opt)=>{const h=el("div",{class:"chart"});h.draw=()=>chart(h,opt);return h};
 const key=s=>el("div",{class:"key"},s.map(x=>el("span",{},el("i",{style:"background:"+x.c}),x.n)));
+/* ---------- training plan (plan.json in the private repository) ---------- */
+const KINDS=["easy","tempo","interval","long"],KN={easy:"Easy",tempo:"Tempo",interval:"Intervals",long:"Long run",other:"Extra"};
+const pace=p=>{const s=Math.round(p*60);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+"/km"};
+const weekNo=d=>PLAN?Math.round((at(monday(d))-at(PLAN.start))/6048e5):-1,wkPlan=d=>PLAN&&PLAN.weeks[weekNo(d)]||null;
+function weekRuns(m){const out=[],used=new Set();
+  for(const d of span(m,add(m,6)))for(const x of (D[d]||{}).run_list||[])if(x.km>=1){const t=(x.name+" "+x.effect).toLowerCase();
+    const set=row(d)["run:"+x.id];let k=set||(/\blong\b/.test(t)?"long":/tempo|threshold/.test(t)?"tempo":/interval|vo2|anaerobic|speed|repeats/.test(t)?"interval":/\beasy\b|recovery/.test(t)?"easy":null);
+    out.push({...x,d,set:!!set,k,pace:x.km?x.min/x.km:null})}
+  if(!out.some(x=>x.k==="long")){const c=out.filter(x=>!x.set&&dow(x.d)>4).sort((a,b)=>b.km-a.km)[0];if(c&&c.km>=Math.max(8,((wkPlan(m)||{}).long||10)*.6))c.k="long"}
+  for(const x of out)if(x.k&&x.k!=="other"){if(used.has(x.k)&&!x.set)x.k=null;else used.add(x.k)}
+  for(const x of out)if(!x.k){const order=dow(x.d)===0?["easy","tempo","interval"]:["tempo","interval","easy"];x.k=order.find(k=>!used.has(k))||"other";used.add(x.k)}
+  return out}
+const longOf=m=>weekRuns(m).filter(x=>x.k==="long").sort((a,b)=>b.km-a.km)[0]||null;
+/* long-run day: the day it was run, otherwise the coming Sunday */
+function longDay(d){const p=wkPlan(d),l=longOf(monday(d));if(l)return l.d===d;return!!p&&dow(d)===6&&d>=today()}
+const kind=d=>longDay(d)?"long":longDay(add(d,1))?"before":"normal";
+/* expected burn: recent days without their running, plus about 1 kcal per kg per km run */
+const kg=()=>{const t=today(),a=span(add(t,-13),t).map(d=>(D[d]||{}).kg).filter(Boolean);return a.length?avg(a):null};
+function target(d){const w=kg()||75,t=today(),b=span(add(t,-14),add(t,-1)).map(day).filter(x=>x.out>1200).map(x=>x.out-(x.run||0)*w),base=b.length>=4?avg(b):goals.kcal;
+  const k=kind(d),ran=(D[d]||{}).run_km||0,km=k==="long"&&!longOf(monday(d))?wkPlan(d).long:ran;
+  const burn=base+km*w,cut=k==="normal"&&PLAN&&d<=PLAN.deficit_ends?PLAN.deficit||0:0;return{kcal:Math.round(Math.max(goals.kcal,burn-cut)/50)*50,k}}
 /* ---------- cards ---------- */
-function render(){const t=today(),T=day(t),last7=span(add(t,-6),t);
+function render(){const t=today(),T=day(t),last7=span(add(t,-6),t),past=span(add(t,-7),add(t,-1)).map(d=>({d,...day(d)}));
   $("title").textContent=nice(t,{weekday:"short",day:"numeric",month:"short"});
   $("fresh").textContent=updated?"Garmin updated "+new Date(updated).toLocaleString("en-GB",{timeZone:"Europe/London",...(new Date(updated)>Date.now()-72e6?{}:{day:"numeric",month:"short"}),hour:"2-digit",minute:"2-digit"}):"";
   $("demo").hidden=live();
-  // readiness and sleep
-  const lv={PRIME:"Prime",HIGH:"High",MODERATE:"Moderate",LOW:"Low",POOR:"Poor"};
-  const r=T.ready_now??T.ready,yd=day(add(t,-1)),d14=span(add(t,-13),t);
-  const wk=k=>avg(span(add(t,-7),add(t,-1)).map(d=>day(d)[k]).filter(x=>x!=null)),vs=(v,k)=>{const a=wk(k);return a==null||v==null?"":`7-day average ${f0(a)}`};
-  fill("ready",sm("Training Readiness"),big(r??"–"),sm(r==null?"Not in yet today":[lv[T.ready_level],T.ready!=null&&T.ready!==r?T.ready+" on waking":""].filter(Boolean).join(", ")),sm(vs(r,"ready")));
-  fill("sleep",sm("Sleep score"),big(T.sleep??"–"),sm(T.sleep==null?"Not in yet today":T.sleep_min?"Slept "+hm(T.sleep_min):""),sm(vs(T.sleep,"sleep")));
-  const rs=[{n:"Readiness on waking",c:"var(--walk)",v:d=>day(d).ready??null},{n:"Sleep",c:"var(--run)",v:d=>day(d).sleep??null}];
-  const rest=plot({days:d14,series:rs,lines:true,max:100,h:130,fmt:f0,label:"Readiness and sleep score, last 14 days"});fill("restChart",rest,key(rs));
-  // steps
-  const s=T.steps||0,left=goals.steps-s,sc=plot({days:last7,series:[{n:"Steps",c:"var(--one)",v:d=>day(d).steps??null}],fmt:n=>f0(n)+" steps",ref:{v:goals.steps,t:"goal "+f0(goals.steps)},h:140,label:"Steps, last 7 days"});
-  const sa=avg(span(add(t,-7),add(t,-1)).map(d=>day(d).steps).filter(x=>x!=null));
-  fill("steps",big(T.steps==null?"–":f0(s),"of "+f0(goals.steps)),meter(s/goals.steps),sm((T.steps==null?"Nothing in yet today":left>0?f0(left)+" to go":"Goal reached")+(sa==null?"":` · average of last 7 full days ${f0(sa)}`)),sc);
-  // distance
+  planCard(t);distance(t);raceCard(t);fuel(t,T,past);weight(t);recovery(t,T);todayCard(t,T,last7,past);habits(t);
+  document.querySelectorAll(".chart").forEach(h=>{if(h.draw&&h.clientWidth){h.replaceChildren();h.draw()}})}
+function planCard(t){const p=wkPlan(t),n=weekNo(t);$("planCard").hidden=$("raceCard").hidden=!PLAN;if(!PLAN)return;
+  const left=Math.round((at(PLAN.race_date)-at(t))/864e5);
+  $("planTitle").textContent=p?`Week ${n+1} of ${PLAN.weeks.length}`:n<0?"Plan starts "+nice(PLAN.start):"Plan finished";$("planDays").textContent=left>0?left+" days to race":left===0?"Race day":"";
+  if(!p){fill("plan",sm(PLAN.race));return}
+  const runs=weekRuns(monday(t)),done=sum(runs.map(x=>x.km)),lo=sum(KINDS.map(k=>k==="long"?p.long:p[k]?p[k][0]:0)),hi=sum(KINDS.map(k=>k==="long"?p.long:p[k]?p[k][1]:0));
+  const slots=KINDS.filter(k=>p[k]).map(k=>({k,x:runs.filter(x=>x.k===k)})),ok=slots.filter(s=>s.x.length).length;
+  const sel=x=>{const s=el("select",{"aria-label":"Type of run on "+nice(x.d),on:{change:e=>put(x.d,"run:"+x.id,e.target.value)}},[...KINDS,"other"].map(k=>el("option",{value:k,selected:k===x.k},KN[k])));return s};
+  const line=(k,x)=>{const plan=k==="other"?"":k==="long"?(p.long>42?"Race: 42.2 km":p.long+" km"+(p.long*longPace()>PLAN.long_cap_min?` or ${hm(PLAN.long_cap_min)}, whichever comes first`:"")):p[k][0]+"–"+p[k][1]+" km";
+    return el("div",{class:"run"},el("span",{class:"mk "+(x?"yes":"no"),role:"img","aria-label":x?"Done":"To do"},x?"✓":""),
+      x?el("div",{},el("b",{},f1(x.km)+" km"),sm(nice(x.d,{weekday:"short"})+", "+pace(x.pace)+(plan?" · plan "+plan:""))):el("div",{},el("b",{},KN[k]),sm(plan+(k==="easy"?", Monday":k==="long"?", Sunday":""))),x?sel(x):sm("To do"))};
+  fill("plan",el("div",{class:"two"},el("div",{},big(f1(done),"km run"),sm(`of ${f0(lo)}–${f0(hi)} km planned`)),el("div",{},big(ok,"of "+slots.length),sm("runs done"+(p.note?" · "+p.note:"")))),meter(done/lo),
+    el("div",{style:"margin-top:10px"},slots.flatMap(s=>s.x.length?s.x.map(x=>line(s.k,x)):[line(s.k)]),runs.filter(x=>x.k==="other").map(x=>line("other",x)))),
+    runs.length&&$("plan").append(sm("Wrong type? Change it beside the run."))}
+/* pace of recent long runs, 7:00/km until there are some */
+function longPace(){const a=[];for(let i=0;i<6;i++){const l=longOf(add(monday(today()),-7*i));if(l&&l.pace)a.push(l.pace)}return a.length?avg(a):7}
+function raceCard(t){if(!PLAN)return;const ws=PLAN.weeks.map((_,i)=>add(PLAN.start,7*i)),act=new Map(ws.map(w=>[w,w<=t?longOf(w):null]));
+  const best=[...act.values()].filter(Boolean).sort((a,b)=>b.km-a.km)[0],goal=PLAN.target_min/42.195,tempo=ws.filter(w=>w<=t).flatMap(weekRuns).filter(x=>x.k==="tempo"),lt=tempo.at(-1);
+  const nx=ws.slice(Math.max(0,weekNo(t)+1)).find(Boolean),c=plot({days:ws,series:[{n:"Done",c:"var(--run)",v:w=>act.get(w)?act.get(w).km:null}],marks:{v:w=>PLAN.weeks[ws.indexOf(w)].long},fmt:x=>f1(x)+" km",h:180,label:"Long run each week, planned and done",
+    x:(w,i)=>(i+1)%3===0||i===0?String(i+1):null,tip:(w,i)=>`Week ${i+1}, plan ${PLAN.weeks[i].long} km`});
+  fill("race",el("div",{class:"two"},el("div",{},sm("Target "+hm(PLAN.target_min)),mid(pace(goal)),sm(lt?`Last tempo ${pace(lt.pace)}, whole run`:"No tempo runs yet")),el("div",{},sm("Longest so far"),mid(best?f1(best.km):"–","km"),sm(nx?`Next week ${PLAN.weeks[ws.indexOf(nx)].long} km`:""))),
+    c,el("div",{class:"key"},el("span",{},el("i",{style:"background:var(--run)"}),"Done"),el("span",{},el("i",{style:"background:var(--ink);height:3px;vertical-align:middle;width:16px"}),"Plan"),el("span",{},"By week of the plan")))}
+function distance(t){
   document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===period));
   const W=period==="week",a=W?monday(t):first(t),pEndFull=add(a,-1),pa=W?monday(pEndFull):first(pEndFull),n=span(a,t).length;
   let pb=add(pa,n-1);if(pb>pEndFull)pb=pEndFull;
@@ -186,48 +227,74 @@ function render(){const t=today(),T=day(t),last7=span(add(t,-6),t);
   fill("dist",el("div",{class:"three"},cell("Walking",["walk"],"var(--walk)"),cell("Running",["run"],"var(--run)"),cell("Total",["walk","run"])),
     el("p",{class:"s",style:"margin-top:8px"},"Compared with "+same+"."+(has?` Full ${W?"week":"month"} before: ${f1(full)} km, ${f1(fullRun)} km of it running.`:"")),
     W?meter(all/goals.week):null,W?sm(all>=goals.week?`${f0(goals.week)} km target reached`:`${f1(goals.week-all)} km to go of ${f0(goals.week)} km`):null,dc);
-  // energy
-  const past=span(add(t,-7),add(t,-1)).map(d=>({d,...day(d)})),okd=x=>x.in>=PART&&x.out,good=past.filter(okd),net=avg(good.map(x=>x.in-x.out)),long=x=>(x.long_km||0)>=LONG;
-  const word=v=>v<0?"deficit":"surplus",lg=good.filter(long),ez=good.filter(x=>!long(x));
-  const rows=[...past].reverse().map(x=>el("tr",{},el("td",{},nice(x.d,{weekday:"short",day:"numeric"}),long(x)?el("span",{class:"s"}," · "+f0(x.long_km)+" km run"):null),el("td",{},x.in?f0(x.in)+(x.in<PART?"*":""):"–"),el("td",{},x.out?f0(x.out):"–"),el("td",{},okd(x)?(x.in<x.out?"−":"+")+f0(Math.abs(x.in-x.out)):"–")));
-  fill("energy",sm("7-day average, up to yesterday"),net==null?big("–"):big((net<0?"−":"+")+f0(Math.abs(net)),"kcal a day"),
-    sm(net==null?"No full days of food logged in the last 7.":`In ${word(net)}: eating ${f0(avg(good.map(x=>x.in)))}, burning ${f0(avg(good.map(x=>x.out)))}. Based on ${good.length} of 7 days.`),
-    el("div",{class:"two",style:"margin:14px 0"},el("div",{},sm("Eaten today"),mid(T.in?f0(T.in):"–","kcal"),sm("of "+f0(goals.kcal)+" target")),el("div",{},sm("Burned so far"),mid(T.out?f0(T.out):"–","kcal"),sm("still counting"))),
-    lg.length?el("p",{class:"s",style:"margin-bottom:10px"},`Long-run days (${LONG} km or more): ate ${f0(avg(lg.map(x=>x.in)))}`+(ez.length?`, against ${f0(avg(ez.map(x=>x.in)))} on other days.`:".")):null,
-    el("table",{},el("thead",{},el("tr",{},["Day","In","Out","Net"].map(x=>el("th",{scope:"col"},x)))),el("tbody",{},rows)),
-    el("p",{class:"s",style:"margin-top:10px"},(past.some(x=>x.in&&x.in<PART)?"* Under 1,000 kcal looks part-logged, so it's left out of the average. ":"")+"Log gels and carb drinks too, or long-run days will look more under-fuelled than they were. Calories burned are a watch estimate."));
-  // protein
-  const pr=T.protein,pa7=past.map(x=>x.protein).filter(x=>x!=null),pc=plot({days:last7,series:[{n:"Protein",c:"var(--one)",v:d=>day(d).protein}],fmt:x=>f0(x)+" g",ref:{v:goals.protein,t:"goal "+goals.protein+" g"},h:130,label:"Protein, last 7 days"});
-  fill("protein",big(pr==null?"–":f0(pr),`of ${goals.protein} g today`),meter((pr||0)/goals.protein),sm(pa7.length?`Average ${f0(avg(pa7))} g over ${pa7.length} logged day${pa7.length>1?"s":""} · goal met on ${pa7.filter(x=>x>=goals.protein).length}`:"Nothing logged in the last 7 days"),pc);
-  habits(t);document.querySelectorAll(".chart").forEach(h=>h.draw&&h.draw())}
-const HABITS=[["vit","Vitamins"],["cre","Creatine"],["str","Stretched"],["dog","Walked the dogs"],["alc","Drank alcohol"]];
-function habits(t){if(habDay>t||habDay<add(t,-6))habDay=t;const v=row(habDay),btn=(x,fn,o={})=>el("button",{type:"button",...o,on:{click:fn}},x);
-  const w=v.water||0,c=v.caf||0,clock=new Date().toLocaleTimeString("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit"});
-  fill("habits",el("div",{class:"days"},span(add(t,-6),t).map(d=>btn(nice(d,{weekday:"short"}),()=>{habDay=d;render()},{"aria-pressed":String(d===habDay),"aria-label":nice(d)}))),
-    el("div",{class:"row"},el("div",{},"Water",sm((w/1000).toFixed(2)+" of 2.25 L")),el("div",{class:"yn"},btn("−250",()=>put(habDay,"water",Math.max(0,w-250)),{"aria-label":"Remove 250 ml"}),btn("+250",()=>put(habDay,"water",w+250),{"aria-label":"Add 250 ml"}),btn("+500",()=>put(habDay,"water",w+500),{"aria-label":"Add 500 ml"}))),
-    el("div",{class:"row"},el("div",{},"Caffeine",sm(c+(c===1?" drink":" drinks")+(c&&v.caf_at?", last at "+v.caf_at:""))),el("div",{class:"yn"},btn("−",()=>put(habDay,"caf",Math.max(0,c-1)),{"aria-label":"One fewer"}),btn("+",()=>{if(habDay===t)put(habDay,"caf_at",clock);put(habDay,"caf",c+1)},{"aria-label":"One more"}))),
-    HABITS.map(([k,n])=>el("div",{class:"row"},el("span",{},n),el("div",{class:"yn",role:"group","aria-label":n},[[true,"Yes"],[false,"No"]].map(([b,x])=>btn(x,()=>put(habDay,k,v[k]===b?null:b),{"aria-pressed":String(v[k]===b)}))))),
-    fixProtein())}
+}
+function fuel(t,T,past){
+  const okd=x=>x.in>=PART&&x.out,good=past.filter(okd),net=avg(good.map(x=>x.in-x.out)),word=v=>v<0?"deficit":"surplus",tg=target(t),sg=v=>(v<0?"−":"+")+f0(Math.abs(v));
+  const why={long:"Long-run day: aim to break even",before:"Day before a long run: aim to break even",normal:PLAN&&t<=PLAN.deficit_ends?"Normal day: small deficit":"Aim to break even"}[tg.k];
+  let L=null;for(let i=0;i<4&&!L;i++){const l=longOf(add(monday(t),-7*i));if(l&&l.d<t)L=l}
+  const nxt=span(t,add(t,7)).find(d=>longDay(d)&&!(D[d]||{}).long_km),np=nxt&&wkPlan(nxt);
+  const rows=[...past].reverse().map(x=>el("tr",{},el("td",{},nice(x.d,{weekday:"short",day:"numeric"}),x.run>=1?el("span",{class:"s"}," · "+f0(x.run)+" km"+(longDay(x.d)?" long":"")):null),el("td",{},x.in?f0(x.in)+(x.in<PART?"*":""):"–"),el("td",{},x.out?f0(x.out):"–"),el("td",{},okd(x)?sg(x.in-x.out):"–")));
+  const win=L&&[["Day before",-1],["Long run, "+f0(L.km)+" km",0],["Day after",1]].map(([n,o])=>{const d=add(L.d,o),x=day(d);return d>t?null:el("tr",{},el("td",{},n),el("td",{},x.in?f0(x.in):"–"),el("td",{},x.protein!=null?f0(x.protein)+" g":"–"),el("td",{},d<t&&okd(x)?sg(x.in-x.out):"–"))});
+  fill("energy",sm(why),big(T.in?f0(T.in):"–","of about "+f0(tg.kcal)+" kcal"),meter((T.in||0)/tg.kcal),sm(T.out?f0(T.out)+" burned so far today":""),
+    np&&np.long<42?el("p",{class:"flag"},`Next long run: ${np.long} km on ${nice(nxt,{weekday:"long"})}. Eat about ${f0(target(nxt).kcal)} kcal that day, including ${PLAN.long_run_fuel_kcal} during the run.`):null,
+    el("div",{style:"margin-top:16px"},sm("7-day average, up to yesterday"),mid(net==null?"–":sg(net),"kcal a day"),sm(net==null?"No full days of food logged.":`In ${word(net)}: ate ${f0(avg(good.map(x=>x.in)))}, burned ${f0(avg(good.map(x=>x.out)))}. ${good.length} of 7 days logged.`)),
+    win?el("table",{style:"margin-top:14px"},el("thead",{},el("tr",{},["Last long run","In","Protein","Net"].map(x=>el("th",{scope:"col"},x)))),el("tbody",{},win)):null,
+    el("details",{},el("summary",{},"Each day this week"),el("table",{},el("thead",{},el("tr",{},["Day","In","Out","Net"].map(x=>el("th",{scope:"col"},x)))),el("tbody",{},rows)),
+      el("p",{class:"s",style:"margin-top:10px"},(past.some(x=>x.in&&x.in<PART)?"* Under 1,000 kcal looks part-logged, so it's left out of the average. ":"")+"Log gels and carb drinks too. Targets are estimates from your recent burn, and never go below "+f0(goals.kcal)+".")))}
+function weight(t){const ds=span(add(t,-41),t),v=d=>(D[d]||{}).kg||null,roll=d=>{const a=span(add(d,-6),d).map(v).filter(Boolean);return a.length>=2?avg(a):null},now=roll(t)||v(t),was=roll(add(t,-14)),all=ds.map(v).filter(Boolean),g=PLAN&&PLAN.weight_goal;
+  if(!all.length){fill("weight",sm("No weigh-ins in the last 6 weeks. They appear here once they're in Garmin Connect."));return}
+  const last=ds.findLast(v),rate=now&&was?(now-was)/2:null,lo=Math.floor(Math.min(...all,g||999))-1,hi=Math.ceil(Math.max(...all))+1,st=Math.max(1,Math.ceil((hi-lo)/4)),mx=lo+Math.ceil((hi-lo)/st)*st;
+  fill("weight",big(now?f1(now):f1(v(last)),"kg, 7-day average"),sm(`Last weigh-in ${f1(v(last))} kg, ${nice(last)}`),sm(rate==null?"Trend appears after two weeks of weigh-ins":Math.abs(rate)<.05?"Steady over the last 2 weeks":`${rate<0?"Down":"Up"} ${Math.abs(rate).toFixed(2)} kg a week over 2 weeks`),
+    g?sm(now>g?`${f1(now-g)} kg above your ${g} kg goal`:`At or below your ${g} kg goal`):null,rate<-.6?el("p",{class:"flag"},"Dropping faster than planned. Eating a little more will protect your training."):null,
+    plot({days:ds,series:[{n:"Weigh-in",c:"var(--axis)",w:1,dot:3,v},{n:"7-day average",c:"var(--one)",v:roll}],lines:true,min:lo,max:mx,step:st,fmt:x=>f1(x)+" kg",h:150,label:"Weight, last 6 weeks"}),key([{n:"Weigh-in",c:"var(--axis)"},{n:"7-day average",c:"var(--one)"}]))}
+function recovery(t,T){const lv={PRIME:"Prime",HIGH:"High",MODERATE:"Moderate",LOW:"Low",POOR:"Poor"},r=T.ready_now??T.ready,mean=(k,n)=>{const a=span(add(t,-n),add(t,-1)).map(d=>day(d)[k]).filter(x=>x!=null);return a.length>=Math.min(7,n)-2?avg(a):null};
+  const h=mean("hrv",28),hr=mean("rhr",28),low=T.hrv&&h&&T.hrv<(T.hrv_low||h*.85),high=T.rhr&&hr&&T.rhr>=hr+5,c=(n,v,u,a)=>el("div",{},sm(n),mid(v??"–",v==null?"":u),sm(a));
+  const rs=[{n:"Readiness on waking",c:"var(--walk)",v:d=>day(d).ready??null},{n:"Sleep",c:"var(--run)",v:d=>day(d).sleep??null}];
+  fill("recovery",el("div",{class:"two"},c("Training Readiness",r,"",r==null?"Not in yet today":[lv[T.ready_level],T.ready!=null&&T.ready!==r?T.ready+" on waking":""].filter(Boolean).join(", ")),c("Sleep score",T.sleep,"",T.sleep==null?"Not in yet today":T.sleep_min?hm(T.sleep_min):""),
+      c("HRV",T.hrv,"ms",h?"usually "+f0(h):""),c("Resting heart rate",T.rhr,"bpm",hr?"usually "+f0(hr):"")),
+    low&&high?el("p",{class:"flag"},"HRV is low and resting heart rate is high for you. Worth making today easy."):null,
+    plot({days:span(add(t,-13),t),series:rs,lines:true,max:100,h:130,fmt:f0,label:"Readiness and sleep score, last 14 days"}),key(rs))}
+function todayCard(t,T,last7,past){const tg=target(t).kcal,l=x=>(x/1000).toFixed(2),c=(n,v,of,p,s)=>el("div",{},sm(n),mid(v,of),meter(p),s?sm(s):null),av=(k,f)=>{const a=past.map(x=>x[k]).filter(x=>x>0);return a.length?"7-day average "+f(avg(a)):""};
+  fill("today",el("div",{class:"four"},c("Steps",T.steps==null?"–":f0(T.steps),"of "+f0(goals.steps),(T.steps||0)/goals.steps,av("steps",f0)),c("Calories eaten",T.in?f0(T.in):"–","of "+f0(tg),(T.in||0)/tg,av("in",f0)),
+    c("Protein",T.protein==null?"–":f0(T.protein),`of ${goals.protein} g`,(T.protein||0)/goals.protein,av("protein",x=>f0(x)+" g")),c("Water",T.water==null?"–":l(T.water),`of ${l(WATER)} L`,(T.water||0)/WATER,av("water",x=>l(x)+" L"))));
+  const ch=(n,o)=>el("div",{style:"margin-top:14px"},el("b",{},n),plot({days:last7,h:130,label:n+", last 7 days",...o}));
+  fill("charts",ch("Steps",{series:[{n:"Steps",c:"var(--one)",v:d=>day(d).steps??null}],fmt:f0,ref:{v:goals.steps,t:"goal "+f0(goals.steps)}}),ch("Protein",{series:[{n:"Protein",c:"var(--one)",v:d=>day(d).protein}],fmt:x=>f0(x)+" g",ref:{v:goals.protein,t:"goal "+goals.protein+" g"}}),
+    ch("Water",{series:[{n:"Water",c:"var(--one)",v:d=>{const w=day(d).water;return w==null?null:w/1000}}],fmt:x=>x.toFixed(2)+" L",ref:{v:WATER/1000,t:"goal "+l(WATER)+" L"}}),fixProtein())}
+/* water and habits: read from Garmin */
+const WATER=2250;
+function habits(t){const ds=span(add(t,-6),t);if(!ds.includes(habDay))habDay=t;
+  const on=(d,n)=>(day(d).habits||[]).find(h=>h.name===n),names=[];
+  for(const d of [...ds].reverse())for(const h of day(d).habits||[])if(!names.includes(h.name))names.push(h.name);
+  const logged=(day(habDay).habits||[]).filter(h=>h.done!=null).length,tracked=(day(habDay).habits||[]).length;
+  const mark=h=>!h||h.done==null?["–","Not logged",""]:h.done?["✓","Yes","yes"]:["✕","No","no"];
+  fill("habits",names.length?[
+    sm(`${nice(habDay,{weekday:"long"})}: ${logged} of ${tracked} logged`),
+    el("table",{class:"hab"},el("thead",{},el("tr",{},el("th",{scope:"col"},"From Garmin"),ds.map(d=>el("th",{scope:"col"},el("button",{type:"button","aria-pressed":String(d===habDay),"aria-label":nice(d),on:{click:()=>{habDay=d;render()}}},nice(d,{weekday:"narrow"})))))),
+      el("tbody",{},names.map(n=>el("tr",{},el("th",{scope:"row"},n,on(habDay,n)?.detail?sm(on(habDay,n).detail):null),ds.map(d=>{const[m,w,c]=mark(on(d,n));return el("td",{class:d===habDay?"sel":null},el("span",{class:"mk "+c,role:"img","aria-label":w},m))}))))),
+    el("p",{class:"s",style:"margin-top:10px"},"✓ yes, ✕ no, – not logged. Tap a day to see its details. Log these in Garmin Connect.")]
+    :sm("Nothing from Garmin's Lifestyle Logging in the last 7 days. Log it in Garmin Connect, then press Sync."))}
 function fixProtein(){const i=el("input",{type:"number",inputmode:"numeric",min:0,max:600,placeholder:"grams"});
-  return el("form",{class:"edit",on:{submit:e=>{e.preventDefault();const n=i.value===""?null:+i.value;if(n===null||(n>=0&&n<=600))put(habDay,"protein",n)}}},el("label",{},"Correct protein for "+nice(habDay,{weekday:"long"}),i),el("button",{},"Set"))}
+  return el("form",{class:"edit",on:{submit:e=>{e.preventDefault();const n=i.value===""?null:+i.value;if(n===null||(n>=0&&n<=600))put(habDay,"protein",n)}}},el("label",{},"Correct protein for "+nice(habDay,{weekday:"long"})+" (pick the day under Lifestyle habits)",i),el("button",{},"Set"))}
 /* ---------- settings ---------- */
 function openSet(){const host=location.hostname.match(/^([^.]+)\.github\.io$/);$("fOwner").value=cfg?.owner||(host?host[1]:"");$("fRepo").value=cfg?.repo||"fitness-data";$("fTok").value="";$("fTok").placeholder=live()?"Saved. Paste a new one to replace it":"github_pat_…";$("forget").hidden=!live();$("formErr").textContent="";for(const k in GOALS)$("g_"+k).value=goals[k];$("dlg").showModal()}
 $("form").onsubmit=e=>{e.preventDefault();for(const k in GOALS){const n=+$("g_"+k).value;goals[k]=n>0?n:GOALS[k]}store.set("goals",goals);
   const o=$("fOwner").value.trim(),r=$("fRepo").value.trim(),k=$("fTok").value.trim()||cfg?.token;
   if(k||o&&r&&$("fTok").value){if(!o||!r){$("formErr").textContent="Add your GitHub username and repository name too.";return}const fresh=!live();cfg={owner:o,repo:r,token:k};store.set("cfg",cfg);if(fresh){D={};food={};log={};updated=null}issue("")}
   $("dlg").close();load()};
-$("forget").onclick=()=>{["cfg","cache","pending"].forEach(store.del);cfg=null;pending={};D={};food={};log={};issue("");$("dlg").close();load()};
+$("forget").onclick=()=>{["cfg","cache","pending"].forEach(store.del);cfg=null;PLAN=null;pending={};D={};food={};log={};issue("");$("dlg").close();load()};
 $("cancel").onclick=()=>$("dlg").close();$("setBtn").onclick=$("conBtn").onclick=openSet;$("syncBtn").onclick=syncNow;
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;store.set("period",period);render()});
 /* ---------- sample data: generated, not real ---------- */
 function demo(){const t=today();let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;D={};food={};log={};
-  span(add(t,-75),t).forEach(d=>{const w=dow(d),now=d===t,run=w===1?6+rnd()*2:w===3?8+rnd()*2:w===6?15+rnd()*4:0,walk=(3.5+rnd()*4)*(now?.5:1),out=Math.round((2250+walk*45+run*72)*(now?.55:1)),rd=Math.round(50+rnd()*38);
-    D[d]={steps:Math.round((walk+run)*1290),km:+(walk+run).toFixed(2),run_km:+run.toFixed(2),long_km:+run.toFixed(2),out,in:Math.round((now?1150:2200+rnd()*350+(w===6?420:0))),sleep:Math.round(66+rnd()*26),sleep_min:400+rnd()*90,ready:rd,ready_now:now?rd-9:rd,ready_level:rd>74?"HIGH":"MODERATE"};
-    food[d]={protein:Math.round(now?74:118+rnd()*55)}});
-  log[t]={vit:true,cre:true,water:1000,caf:2,caf_at:"10:25"};updated=new Date().toISOString()}
+  const st=add(monday(t),-28),ln=[10,11,12,9,13,14,15,12,16,18,20,16,22,24,12,42.2];
+  PLAN={race:"Sample marathon",race_date:add(st,7*16-1),start:st,target_min:285,long_cap_min:210,weight_goal:68,deficit:300,deficit_ends:add(st,90),long_run_fuel_kcal:400,weeks:ln.map(l=>({long:l,easy:[5,7],tempo:[6,9],interval:[6,9]}))};
+  span(add(t,-75),t).forEach((d,i)=>{const w=dow(d),now=d===t,wl=(wkPlan(d)||{long:9}).long,run=w===0?5+rnd()*2:w===1?7+rnd()*2:w===3?6+rnd()*2:w===6&&!now?wl+rnd()-.4:0,walk=(3+rnd()*4)*(now?.5:1),out=Math.round((2250+walk*45+run*70)*(now?.55:1)),rd=Math.round(50+rnd()*38),p=w===6?6.9:w===1?6.2:w===3?6.4:7.1;
+    D[d]={steps:Math.round((walk+run)*1290),km:+(walk+run).toFixed(2),run_km:+run.toFixed(2),long_km:+run.toFixed(2),run_list:run?[{id:"s"+i,km:+run.toFixed(2),min:+(run*p).toFixed(1),name:"Run",effect:w===1?"TEMPO":w===3?"VO2MAX":""}]:[],out,in:Math.round(now?1150:out-250+rnd()*200),kg:rnd()>.2?+(71.5-i*.02+rnd()*.8).toFixed(1):undefined,hrv:Math.round(50+rnd()*12),rhr:Math.round(50+rnd()*4),
+      sleep:Math.round(66+rnd()*26),sleep_min:400+rnd()*90,ready:rd,ready_now:now?rd-9:rd,ready_level:rd>74?"HIGH":"MODERATE",water:Math.round((now?4:7+rnd()*4))*250,habits:[["Alcohol",w>4],["Cold Showers/Baths",w===2],["Late Caffeine",w%2===0,"Energy: 1"],["Light Exercise",true],["Moderate Exercise",run>0],["Late Meals",w===5]].map(([name,y,z],i)=>({name,done:now&&i>3?null:y,detail:y&&z||""}))};
+    food[d]={protein:Math.round(now?74:118+rnd()*55)}});updated=new Date().toISOString()}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!document.activeElement?.matches("input"))render()},150)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(shownDay!==today()){shownDay=habDay=today()}load()}else flush()});
-addEventListener("online",flush);load();
+addEventListener("online",flush);document.addEventListener("toggle",e=>e.target.querySelectorAll?.(".chart").forEach(h=>{if(h.clientWidth&&h.draw){h.replaceChildren();h.draw()}}),true);load();
 </script>
 </body>
 </html>
